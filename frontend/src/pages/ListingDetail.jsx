@@ -102,7 +102,7 @@ const ListingDetail = () => {
         <div className="card aspect-square overflow-hidden bg-slate-800 flex items-center justify-center">
           {listing.images && listing.images.length > 0 ? (
             <img 
-              src={listing.images[0]} 
+              src={listing.images[0].startsWith('http') ? listing.images[0] : `${import.meta.env.VITE_API_BASE_URL || ''}${listing.images[0]}`} 
               alt={listing.title} 
               className="w-full h-full object-cover"
             />
